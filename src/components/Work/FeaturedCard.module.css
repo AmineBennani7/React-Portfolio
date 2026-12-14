@@ -142,3 +142,26 @@
 .credit a:hover {
   color: var(--text-2);
 }
+
+/* First card spans the grid so five cards leave no empty slot */
+@media (min-width: 900px) {
+  .lead {
+    grid-column: 1 / -1;
+  }
+  .lead .inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    gap: 40px;
+    align-items: start;
+  }
+  .lead .inner > :first-child {
+    grid-column: 1;
+  }
+  .lead .body {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+  }
+  .lead .title {
+    font-size: 1.625rem;
+  }
+}

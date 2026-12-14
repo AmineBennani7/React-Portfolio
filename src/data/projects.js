@@ -11,7 +11,7 @@ export const CATEGORIES = [
 ];
 
 // Order of the featured cards. Everything else appears under "Other projects".
-export const FEATURED = ["obr", "tennis", "cozmo", "fabric", "voice", "gps"];
+export const FEATURED = ["obr", "tennis", "cozmo", "voice", "gps"];
 
 export const projects = [
   {

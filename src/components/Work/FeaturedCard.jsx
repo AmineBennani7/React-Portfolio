@@ -2,12 +2,12 @@ import { useLang } from "../../i18n/context";
 import { Media } from "./Media";
 import styles from "./FeaturedCard.module.css";
 
-export function FeaturedCard({ project: p, onOpen }) {
+export function FeaturedCard({ project: p, onOpen, lead = false }) {
   const { t } = useLang();
   const hasCase = Boolean(p.caseStudy);
   const cover = p.cardCover || p.cover;
   return (
-    <li id={`project-${p.slug}`} className={styles.card} data-reveal>
+    <li id={`project-${p.slug}`} className={`${styles.card} ${lead ? styles.lead : ""}`} data-reveal>
       <article aria-labelledby={`p-${p.slug}`} className={styles.inner}>
         {hasCase ? (
           <button
@@ -53,7 +53,7 @@ export function FeaturedCard({ project: p, onOpen }) {
             <p className={`${styles.status} ${styles[p.status.tone]}`}>{p.status.label}</p>
           )}
           <ul className={styles.tags} aria-label={t.work.techLabel}>
-            {p.tags.map((t) => (
+            {p.tags.slice(0, 5).map((t) => (
               <li key={t}>{t}</li>
             ))}
           </ul>

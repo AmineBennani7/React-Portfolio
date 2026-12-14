@@ -104,8 +104,8 @@ export function Work() {
 
         {visibleFeatured.length > 0 && (
           <ul className={styles.grid}>
-            {visibleFeatured.map((p) => (
-              <FeaturedCard key={p.slug} project={p} onOpen={open} />
+            {visibleFeatured.map((p, i) => (
+              <FeaturedCard key={p.slug} project={p} onOpen={open} lead={i === 0 && visibleFeatured.length % 2 === 1} />
             ))}
           </ul>
         )}
