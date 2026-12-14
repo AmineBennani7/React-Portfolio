@@ -15,7 +15,7 @@ export const fr = {
     obr: {
       discipline: "Formula Student AI · Projet d’équipe",
       summary:
-        "Perception pour la voiture autonome Formula Student de l’équipe. Au sein du groupe perception, j’ai travaillé sur la détection et le suivi de cônes avec YOLOv8, de la constitution des données d’entraînement à l’accélération du modèle sur la voiture.",
+        "Perception pour la voiture autonome Formula Student d’Oxford Brookes Racing Autonomous. Au sein du groupe perception, j’ai constitué les données d’entraînement pour la détection et le suivi de cônes avec YOLOv8, travaillé avec les équipes navigation et contrôle, et rendu le modèle plus précis et plus rapide sur la voiture.",
       cover: { kind: "Caméra embarquée", caption: "Détections de cônes vues par la caméra embarquée de la voiture." },
       stats: [
         ["3 000+", "images d’entraînement"],
@@ -92,62 +92,92 @@ export const fr = {
 
     tennis: {
       discipline: "Vision par ordinateur · Mémoire de MSc",
-      headline: "Suivi des joueurs et de la balle dans des vidéos de tennis amateur.",
+      headline: "Détecter et suivre des objets petits et rapides dans des vidéos difficiles.",
       summary:
-        "C’est mon mémoire de MSc, un pipeline qui suit les joueurs avec YOLOv8 et ByteTrack et une balle petite et rapide avec GridTrackNet, projette le tout sur le court grâce à une homographie, et produit une vidéo annotée avec mini-carte et nombre de frappes.",
+        "Mon mémoire de MSc portait sur la détection et le suivi d’objets petits et rapides dans des conditions vidéo difficiles, en particulier quand les objets sont affectés par le flou de mouvement, la basse résolution et des occultations temporaires. J’ai comparé plusieurs approches de deep learning, entraîné et évalué des modèles, et développé un pipeline de vision par ordinateur avec YOLOv8, ByteTrack, GridTrackNet et une homographie. Des vidéos de tennis amateur ont servi d’application concrète du système.",
+      stats: [
+        ["0,85", "MOTA du suivi de la balle"],
+        ["0,91", "rappel de la balle sur clips continus"],
+        ["0,80", "MOTA du suivi des joueurs"],
+      ],
       status: { label: "Terminé" },
       cover: {
         kind: "Sortie du système",
-        caption: "Sortie du système, avec les joueurs suivis et leur identifiant, la position de la balle, les compteurs de frappes et une vue du court de dessus (en haut à droite).",
+        caption: "Sortie du pipeline sur une vidéo de tennis amateur, avec les joueurs suivis et leur identifiant, la position de la balle, les compteurs de frappes et une vue du court de dessus (en haut à droite).",
       },
       facts: [
-        ["Joueurs", "YOLOv8 + ByteTrack"],
-        ["Balle", "GridTrackNet"],
-        ["Projection sur le court", "Homographie à 4 points"],
-        ["Évaluation", "Précision, rappel, MOTA, MOTP"],
+        ["Tâche", "Détecter et suivre des objets petits et rapides"],
+        ["Comparés", "YOLOv8, TrackNetV2, GridTrackNet"],
+        ["Pipeline", "YOLOv8, ByteTrack, GridTrackNet, homographie"],
+        ["Application", "Tennis amateur, une seule caméra"],
       ],
       caseStudy: {
         problem:
-          "C’était mon projet de mémoire de MSc à Oxford Brookes. L’analyse du tennis professionnel s’appuie sur plusieurs caméras calibrées. Les matchs amateurs sont généralement filmés avec une seule caméra fixe, et la balle ne fait que quelques pixels et apparaît souvent floue. L’objectif était d’extraire des données de match utiles de cette seule vue, comme la position des joueurs, la trajectoire de la balle et les frappes de chaque joueur.",
+          "Un petit objet qui se déplace vite est difficile à détecter. Sur une seule image, il ne fait que quelques pixels, le flou de mouvement l’étale, et il peut disparaître derrière une personne ou se fondre dans le décor. Mon mémoire portait sur la manière de détecter et de suivre ce type d’objets dans des vidéos difficiles, avec une faible résolution, du flou de mouvement et des occultations temporaires. Le tennis amateur a servi d’application et de cas de test. La balle illustre très bien ce problème, et les matchs amateurs sont en général filmés avec une seule caméra fixe, et non avec les nombreuses caméras synchronisées des systèmes professionnels comme Hawk-Eye.",
         architecture: [
-          { label: "Vidéo", detail: "Images lues par lots avec OpenCV" },
+          { label: "Vidéo", detail: "Une caméra fixe, images lues avec OpenCV" },
           { label: "Joueurs", detail: "Détecteur YOLOv8 avec identifiants ByteTrack" },
-          { label: "Balle", detail: "Prédictions par carte de chaleur de GridTrackNet" },
+          { label: "Petite balle", detail: "GridTrackNet, fenêtre de cinq images" },
           { label: "Court", detail: "Homographie à partir des quatre coins du court" },
-          { label: "Frappes", detail: "Balle proche d’un joueur en coordonnées du court" },
+          { label: "Frappes", detail: "Balle près d’un joueur, puis changement de direction" },
           { label: "Sortie", detail: "Vidéo annotée, mini-carte et nombre de frappes" },
         ],
         implementation: [
-          "J’ai entraîné le détecteur de joueurs YOLOv8 sur un jeu de données annoté dans Roboflow et utilisé ByteTrack pour conserver des identifiants stables d’une image à l’autre.",
-          "Quand un joueur n’est pas détecté, sa dernière position connue est conservée jusqu’à 20 images pour que la mini-carte reste stable.",
-          "Les positions des joueurs et de la balle sont projetées sur le court par homographie, ce qui permet de distinguer le joueur proche du joueur éloigné et de mesurer les distances.",
-          "Une frappe est détectée quand la balle s’approche d’un joueur en coordonnées du court. Une deuxième approche, fondée sur les pics du mouvement vertical de la balle, figure aussi dans le dépôt.",
-          "J’ai écrit des scripts d’évaluation qui convertissent les prédictions au format MOTChallenge et calculent la précision, le rappel, la MOTA et la MOTP.",
+          "J’ai d’abord entraîné un seul modèle YOLOv8 pour les joueurs et la balle, sur des images annotées dans Roboflow. Les joueurs ont atteint 99 % d’AP, mais la balle seulement 60 %, car une balle de quelques pixels et floue n’obtenait souvent aucune boîte.",
+          "J’ai ensuite testé TrackNetV2, qui lit trois images consécutives. Le rappel sur la balle est monté à environ 80–85 %, mais il fallait environ 250–300 ms par image, trop lent pour des matchs entiers.",
+          "J’ai choisi GridTrackNet, qui utilise une fenêtre de cinq images et tourne en environ 20–30 ms par image. Quand sa confiance est faible, l’image reste vide, donc aucune position n’est inventée.",
+          "Les joueurs sont détectés par un modèle YOLOv8 entraîné sur des vidéos amateurs et suivis avec ByteTrack, dont la seconde passe d’association récupère les détections affaiblies par le flou ou une occultation. Les pistes sont stabilisées en deux identités, A et B.",
+          "Quatre coins du court, sélectionnés sur la première image, sont associés aux dimensions officielles du court (23,77 m sur 10,97 m) par une homographie, ce qui projette joueurs et balle sur une mini-carte vue de dessus.",
+          "J’ai d’abord cherché les frappes comme des pics du mouvement vertical de la balle, ce qui ne permet pas de distinguer les rebonds des coups. La règle finale compte une frappe quand la balle s’approche d’un joueur en coordonnées du court puis change de direction.",
         ],
+        comparison: {
+          title: "Comparaison des modèles",
+          head: ["Modèle", "Rappel sur la balle", "Temps par image"],
+          rows: [
+            ["YOLOv8 (joueurs et balle)", "60 %", "moins de 15 ms"],
+            ["TrackNetV2, 3 images", "80–85 %", "250–300 ms"],
+            ["GridTrackNet, 5 images", "91 % sur clips continus", "20–30 ms"],
+          ],
+          note: "Tests de prototypage tirés du mémoire. Pour GridTrackNet, le rappel vient de l’évaluation finale sur 176 images consécutives, et il était de 65 % sur des images isolées.",
+        },
         ownership: [
-          ["Détection des joueurs", "YOLOv8 (Ultralytics), entraîné sur un jeu de données dédié"],
+          ["Détection des joueurs", "YOLOv8 (Ultralytics), entraîné sur des vidéos amateurs"],
           ["Suivi des joueurs", "ByteTrack"],
-          ["Suivi de la balle", "GridTrackNet"],
+          ["Suivi de la petite balle", "GridTrackNet (TensorFlow)"],
+          ["Comparaison des modèles", "YOLOv8, TrackNetV2, GridTrackNet"],
           ["Calibration du court et mini-carte", "OpenCV"],
-          ["Détection des frappes et évaluation", "Python, pandas, SciPy"],
+          ["Détection des frappes", "Python, pandas, SciPy"],
+          ["Évaluation", "Python, motmetrics, scikit-learn"],
         ],
         results: [
-          "Un pipeline complet, de la vidéo du match à une vidéo annotée avec cadres des joueurs, traînée de la balle, mini-carte et nombre de frappes.",
-          "Des scripts d’évaluation de la détection et du suivi par rapport à une vérité terrain au format YOLO ou MOTChallenge.",
+          "Sur 105 images annotées, les joueurs ont été détectés avec une précision de 0,95 et un rappel de 0,86, puis suivis avec une MOTA de 0,80 et 2 changements d’identité.",
+          "Sur des images isolées, la balle a été détectée avec une précision de 1,00 et un rappel de 0,65, avec 201 balles trouvées, aucun faux positif et 108 balles manquées.",
+          "Sur 176 images consécutives, le suivi de la balle a atteint une MOTA de 0,85, une précision de 0,93 et un rappel de 0,91, sans changement d’identité. Le rappel est plus élevé sur des clips continus que sur des images isolées, ce que j’attribue au contexte temporel.",
+          "L’inférence a pris environ 20–30 ms par image avec GridTrackNet, contre 250–300 ms avec TrackNetV2.",
+          "Sur 30 échanges tirés de 10 vidéos, le comptage des frappes était juste à environ 65 % et l’attribution au bon joueur à environ 67 %, avec une erreur moyenne d’environ 3 frappes par échange.",
         ],
+        resultsNote:
+          "Les chiffres viennent de mon mémoire, testés sur un petit ensemble de vidéos amateurs annotées à la main et non sur un benchmark public.",
         limitations: [
-          "La calibration du court est manuelle, il faut sélectionner les quatre coins pour chaque position de caméra.",
-          "La détection de la balle est moins fiable en cas de flou de mouvement et d’occultation.",
-          "La détection des frappes repose sur des règles, pas sur un modèle entraîné.",
+          "Environ un tiers des balles ne sont pas détectées sur des images isolées (rappel de 0,65). Les données d’entraînement ont besoin d’exemples plus difficiles.",
+          "Le comptage des frappes repose sur des règles et n’est juste qu’à environ 65 %. Il confond rebonds et coups, compte certains services deux fois et perd des frappes pendant les longues occultations.",
+          "Le détecteur de joueurs prend parfois des ramasseurs de balles, des arbitres ou des spectateurs au bord du court pour des joueurs.",
+          "La calibration du court est manuelle, avec quatre coins à sélectionner pour chaque position de caméra.",
+          "Les jeux de test sont petits, avec 105 images annotées pour les joueurs et 176 pour la balle, donc les résultats sont indicatifs.",
         ],
-        gallery: [{ kind: "Sortie du modèle", caption: "Sortie du détecteur sur terre battue, avec les deux joueurs loin de la caméra." }],
+        gallery: [
+          { kind: "Comparaison de modèles", caption: "La même image avec deux modèles. YOLOv8 (à gauche) trouve les deux joueurs mais rate la balle. TrackNetV2 (à droite) la trouve à côté de la raquette." },
+          { kind: "Vérité terrain et prédiction", caption: "Une balle floue. La prédiction de GridTrackNet (en rouge) à côté de la vérité terrain annotée à la main (en vert)." },
+          { kind: "Vérité terrain et prédiction", caption: "Suivi des joueurs. Vérité terrain manuelle (en vert) et prédictions du système (en rouge)." },
+          { kind: "Sortie du modèle", caption: "Sortie du détecteur sur terre battue, avec les deux joueurs loin de la caméra." },
+        ],
       },
     },
 
     voice: {
       discipline: "Projet de fin d’études · Université de Séville",
       summary:
-        "Une application Flutter où les clients commandent en parlant à un chatbot. L’assistant utilise LangChain et GPT-4 pour répondre aux questions sur la carte et enregistrer la commande, ensuite envoyée à un panneau web React utilisé par le personnel du restaurant.",
+        "Une application Flutter où les clients commandent en parlant à un chatbot. L’assistant utilise LangChain et GPT-4 pour répondre aux questions sur la carte, rester dans le contexte du restaurant, dire quand un plat n’est pas au menu et enregistrer la commande avec son prix total. Les commandes arrivent dans un panneau web React où le personnel gère les commandes et la carte.",
       cover: { kind: "Captures d’écran", caption: "Le chatbot vocal mobile (à gauche) et le panneau de contrôle du personnel (à droite), tirés du dépôt." },
       links: [{ label: "Rapport (ES)" }],
     },
@@ -155,7 +185,7 @@ export const fr = {
     cozmo: {
       discipline: "Robotique · Projet de MSc",
       summary:
-        "Des programmes pour un robot Anki Cozmo. Le robot explore une arène, estime sa position par une mise à jour de filtre de Kalman à partir des repères muraux, évite les vides, ramasse des cubes et les transporte jusqu’à une cible le long d’un chemin A* qui garde une distance de sécurité avec les murs et les bords. Un projet précédent portait sur la localisation par filtre particulaire.",
+        "Des travaux de robotique autonome sur un robot Anki Cozmo, utilisé comme plateforme robotique. Le robot explore une arène, estime sa position par une mise à jour de filtre de Kalman à partir des repères muraux, évite les vides, ramasse des cubes et les transporte jusqu’à une cible le long d’un chemin A* qui garde une distance de sécurité avec les murs et les bords. Un projet précédent portait sur la localisation par filtre particulaire.",
       tags: ["Python", "Cozmo SDK", "NumPy", "Filtre de Kalman", "Planification A*", "Filtre particulaire"],
       cover: { kind: "Photo", caption: "Cozmo dans l’une des arènes de test réelles, avec murs, repères muraux et cubes cibles." },
       links: [{ label: "Vidéo de démo" }],
@@ -222,11 +252,6 @@ export const fr = {
       summary:
         "Un pipeline de données en Python, construit avec Apache Airflow, qui traite des données logistiques et GPS, valide les enregistrements d’expédition, calcule des KPI de livraison et de rentabilité, détecte les retards potentiels et charge les résultats dans PostgreSQL.",
       status: { label: "Terminé" },
-      cardCover: {
-        kind: "Photo d’illustration",
-        caption: "Terminal à conteneurs de nuit (Hambourg). Photo d’illustration, pas une capture du projet.",
-        credit: { text: "Photo « Container Terminal Burchardkai night » de mybroetchen, CC BY 2.0, via Wikimedia Commons" },
-      },
       cover: { kind: "Capture d’écran", caption: "Vue graphe d’Airflow du DAG daily_logistics_pipeline (recadrée)." },
       facts: [
         ["Orchestration", "Apache Airflow sous Docker"],
@@ -421,7 +446,7 @@ export const fr = {
     {
       title: "MSc en intelligence artificielle",
       org: "Oxford Brookes University, Royaume-Uni",
-      note: "Mention Distinction. Mémoire sur le suivi d’objets petits et rapides (l’Amateur Tennis CV System).",
+      note: "Diplômé avec Distinction. Mémoire centré sur la vision par ordinateur pour détecter et suivre des objets petits et rapides dans des conditions vidéo difficiles, notamment avec du flou de mouvement et des images en basse résolution.",
     },
     {
       title: "Grado (licence) en ingénierie informatique",

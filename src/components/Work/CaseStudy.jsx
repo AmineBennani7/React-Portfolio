@@ -121,6 +121,32 @@ export function CaseStudy({ project, onClose }) {
             </ul>
           </Block>
 
+          {cs.comparison && (
+            <Block title={cs.comparison.title}>
+              <table className={`${styles.table} ${styles.compare}`}>
+                <thead>
+                  <tr>
+                    {cs.comparison.head.map((h) => (
+                      <th key={h} scope="col">
+                        {h}
+                      </th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {cs.comparison.rows.map((row) => (
+                    <tr key={row[0]}>
+                      {row.map((cell, k) => (
+                        <td key={k}>{cell}</td>
+                      ))}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+              {cs.comparison.note && <p className={styles.note}>{cs.comparison.note}</p>}
+            </Block>
+          )}
+
           <Block title={c.tools}>
             <table className={styles.table}>
               <thead>
@@ -161,7 +187,13 @@ export function CaseStudy({ project, onClose }) {
             <Block title={c.evidence}>
               <div className={styles.gallery}>
                 {cs.gallery.map((g) => (
-                  <Media key={g.image} media={g} sizes="(min-width: 1100px) 500px, 100vw" />
+                  <Media
+                    key={g.image}
+                    media={g}
+                    fit={g.fit || "contain"}
+                    sizes={g.wide ? "(min-width: 1100px) 1000px, 100vw" : "(min-width: 1100px) 500px, 100vw"}
+                    className={g.wide ? styles.wide : ""}
+                  />
                 ))}
               </div>
             </Block>

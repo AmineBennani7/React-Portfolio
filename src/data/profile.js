@@ -60,13 +60,13 @@ export const experience = [
 
 export const education = [
   {
-    year: "2025",
+    year: "2024–2025",
     title: "MSc Artificial Intelligence",
     org: "Oxford Brookes University, UK",
-    note: "Distinction. Dissertation on tracking small, fast-moving objects (the Amateur Tennis CV System).",
+    note: "Graduated with Distinction. Dissertation focused on computer vision for detecting and tracking small, fast-moving objects in challenging video conditions, including motion blur and low-resolution footage.",
   },
   {
-    year: "2024",
+    year: "2019–2024",
     title: "BSc Computer Engineering",
     org: "University of Seville, Spain",
     note: "Information Technologies. Final-year project: the Smart Voice Restaurant Assistant.",
@@ -100,9 +100,9 @@ export const expertise = [
     domain: "Computer Vision & Autonomous Systems",
     items: ["OpenCV", "YOLOv8", "Object detection and tracking", "PyTorch", "ROS", "SLAM", "Kalman filtering", "Localisation"],
     evidence: [
-      { label: "Oxford Brookes Racing", href: "#project-obr" },
-      { label: "Tennis CV System", href: "#project-tennis" },
-      { label: "Cozmo Search & Rescue", href: "#project-cozmo" },
+      { label: "Formula Student Perception", href: "#project-obr" },
+      { label: "Small Object Detection & Tracking", href: "#project-tennis" },
+      { label: "Autonomous Robotics", href: "#project-cozmo" },
     ],
   },
   {
@@ -110,7 +110,7 @@ export const expertise = [
     items: ["PostgreSQL", "Talend", "ETL / ELT", "Apache Airflow", "PySpark", "Microsoft Fabric", "AWS", "Power BI", "QuickSight"],
     evidence: [
       { label: "Sword Group", href: "#exp-sword" },
-      { label: "Airflow Pipeline", href: "#project-airflow" },
+      { label: "Airflow Pipeline", href: "#work/airflow" },
       { label: "Fabric Analytics", href: "#work/fabric" },
       { label: "GPS Trajectory Analysis", href: "#project-gps" },
     ],

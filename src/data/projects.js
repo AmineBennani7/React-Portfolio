@@ -11,16 +11,16 @@ export const CATEGORIES = [
 ];
 
 // Order of the featured cards. Everything else appears under "Other projects".
-export const FEATURED = ["obr", "tennis", "gps", "voice", "cozmo", "airflow"];
+export const FEATURED = ["obr", "tennis", "cozmo", "council", "voice", "gps"];
 
 export const projects = [
   {
     slug: "obr",
-    title: "Oxford Brookes Racing Autonomous",
+    title: "Formula Student – Autonomous Perception",
     discipline: "Formula Student AI · Team project",
     categories: ["cv", "robotics"],
     summary:
-      "Perception for the team's driverless Formula Student car. Within the perception group, I worked on YOLOv8 cone detection and tracking, from building the training data to making the model faster on the car.",
+      "Perception for the driverless Formula Student car of Oxford Brookes Racing Autonomous. As part of the perception group, I built the training data for YOLOv8 cone detection and tracking, worked with the navigation and control teams, and made the model more precise and faster on the car.",
     tags: ["Python", "YOLOv8", "OpenCV", "Roboflow"],
     year: "2024–25",
     team: true,
@@ -104,59 +104,86 @@ export const projects = [
   {
     slug: "tennis",
     index: "02",
-    title: "Amateur Tennis CV System",
+    title: "Small Object Detection & Tracking",
     discipline: "Computer vision · MSc dissertation",
     categories: ["cv", "ai"],
-    headline: "Player and ball tracking for amateur tennis video.",
+    headline: "Detecting and tracking small, fast-moving objects in difficult video.",
     summary:
-      "My MSc dissertation: a pipeline that tracks players with YOLOv8 and ByteTrack and a small, fast ball with GridTrackNet, maps everything onto the court with a homography, and outputs an annotated video with a minimap and hit counts.",
-    tags: ["Python", "YOLOv8", "ByteTrack", "GridTrackNet", "OpenCV", "TensorFlow", "PyTorch", "Homography", "MOT metrics"],
+      "My MSc dissertation focused on detecting and tracking small, fast-moving objects in challenging video conditions, particularly when objects are affected by motion blur, low resolution and temporary occlusions. I compared different deep learning approaches, trained and evaluated models, and developed a computer vision pipeline using YOLOv8, ByteTrack, GridTrackNet and homography. Amateur tennis footage was used as a practical application of the system.",
+    tags: ["Python", "YOLOv8", "ByteTrack", "GridTrackNet", "TrackNetV2", "OpenCV", "TensorFlow", "PyTorch", "Homography", "MOT metrics"],
+    stats: [
+      ["0.85", "ball tracking MOTA"],
+      ["0.91", "ball recall on continuous clips"],
+      ["0.80", "player tracking MOTA"],
+    ],
     status: { label: "Complete", tone: "done" },
     year: "2025",
     repo: "https://github.com/AmineBennani7/amateur-tennis-cv-system",
-    cover: { image: "tennis/system", kind: "System output", caption: "System output: tracked players with IDs, ball position, hit counters and a top-down court view (top right)." },
+    cover: { image: "tennis/system", kind: "System output", caption: "Pipeline output on amateur tennis footage, showing tracked players with IDs, the ball position, hit counters and a top-down court view (top right)." },
     facts: [
-      ["Players", "YOLOv8 + ByteTrack"],
-      ["Ball", "GridTrackNet"],
-      ["Court mapping", "4-point homography"],
-      ["Evaluation", "Precision, recall, MOTA, MOTP"],
+      ["Task", "Detect and track small, fast objects"],
+      ["Compared", "YOLOv8, TrackNetV2, GridTrackNet"],
+      ["Pipeline", "YOLOv8, ByteTrack, GridTrackNet, homography"],
+      ["Application", "Amateur tennis, single camera"],
     ],
     caseStudy: {
       problem:
-        "This was my MSc dissertation project at Oxford Brookes. Professional tennis analytics use several calibrated cameras. Amateur matches are usually filmed with a single fixed camera, and the ball is only a few pixels wide and often blurred. The goal was to get useful match data from that single view: player positions, the ball's path and hits per player.",
+        "A small object that moves fast is hard to detect. In a single frame it covers only a few pixels, motion blur smears it, and it can vanish behind a person or blend into the background. My dissertation looked at how to detect and track objects like this in difficult video, with low resolution, motion blur and temporary occlusions. Amateur tennis was the application and the test case. The ball is a clear example of the problem, and amateur matches are usually filmed with one fixed camera, not the many synchronised cameras that professional systems such as Hawk-Eye use.",
       architecture: [
-        { label: "Video", detail: "Frames read in batches with OpenCV" },
+        { label: "Video", detail: "One fixed camera, frames read with OpenCV" },
         { label: "Players", detail: "YOLOv8 detector with ByteTrack IDs" },
-        { label: "Ball", detail: "GridTrackNet heatmap predictions" },
+        { label: "Small ball", detail: "GridTrackNet, five-frame window" },
         { label: "Court", detail: "Homography from four court corners" },
-        { label: "Hits", detail: "Ball close to a player in court coordinates" },
+        { label: "Hits", detail: "Ball near a player, then a change of direction" },
         { label: "Output", detail: "Annotated video, minimap and hit counts" },
       ],
       implementation: [
-        "I trained the YOLOv8 player detector on a dataset labelled in Roboflow and used ByteTrack to keep consistent player IDs between frames.",
-        "When a player is not detected, the last known position is kept for up to 20 frames so the minimap stays stable.",
-        "Player and ball positions are projected onto the court with a homography, which is used to tell the near and far player apart and to measure distances.",
-        "Hits are detected when the ball comes close to a player in court coordinates. A second approach based on peaks in the ball's vertical movement is also in the repository.",
-        "I wrote evaluation scripts that convert predictions to the MOTChallenge format and compute precision, recall, MOTA and MOTP.",
+        "I first trained one YOLOv8 model for players and the ball on frames labelled in Roboflow. Players reached 99% AP, but the ball only reached 60% AP, because a ball a few pixels wide and blurred often got no box at all.",
+        "I then tested TrackNetV2, which reads three consecutive frames. Ball recall rose to about 80–85%, but it needed roughly 250–300 ms per frame, too slow for full matches.",
+        "I chose GridTrackNet, which uses a five-frame window and runs at roughly 20–30 ms per frame. When its confidence is low the frame is left empty, so no positions are invented.",
+        "Players are detected with a YOLOv8 model trained on amateur footage and tracked with ByteTrack, whose second matching pass recovers detections weakened by blur or occlusion. Tracks are stabilised into two identities, A and B.",
+        "Four court corners selected on the first frame are mapped to the official court size (23.77 m by 10.97 m) with a homography, so players and ball are projected onto a top-down minimap.",
+        "Hits were first looked for as peaks in the ball's vertical movement, which cannot tell bounces from strokes. The final rule counts a hit when the ball comes close to a player in court coordinates and then changes direction.",
       ],
+      comparison: {
+        title: "Model comparison",
+        head: ["Model", "Ball recall", "Runtime per frame"],
+        rows: [
+          ["YOLOv8 (players and ball)", "60%", "under 15 ms"],
+          ["TrackNetV2, 3 frames", "80–85%", "250–300 ms"],
+          ["GridTrackNet, 5 frames", "91% on continuous clips", "20–30 ms"],
+        ],
+        note: "Prototype tests from the dissertation. For GridTrackNet the recall is from the final evaluation on 176 consecutive frames; on isolated frames it was 65%.",
+      },
       ownership: [
-        ["Player detection", "YOLOv8 (Ultralytics), trained on a custom dataset"],
+        ["Player detection", "YOLOv8 (Ultralytics), trained on amateur footage"],
         ["Player tracking", "ByteTrack"],
-        ["Ball tracking", "GridTrackNet"],
+        ["Small-ball tracking", "GridTrackNet (TensorFlow)"],
+        ["Model comparison", "YOLOv8, TrackNetV2, GridTrackNet"],
         ["Court calibration and minimap", "OpenCV"],
-        ["Hit detection and evaluation", "Python, pandas, SciPy"],
+        ["Hit detection", "Python, pandas, SciPy"],
+        ["Evaluation", "Python, motmetrics, scikit-learn"],
       ],
       results: [
-        "Complete pipeline from match video to an annotated output video with player boxes, ball trail, minimap and hit counts.",
-        "Evaluation scripts for detection and tracking against YOLO or MOTChallenge ground truth.",
+        "On 105 labelled frames, players were detected with precision 0.95 and recall 0.86, and tracked with a MOTA of 0.80 and 2 identity switches.",
+        "On isolated frames, the ball was detected with precision 1.00 and recall 0.65, with 201 balls found, no false positives and 108 missed.",
+        "On 176 consecutive frames, ball tracking reached MOTA 0.85, precision 0.93 and recall 0.91, with no identity switches. Recall is higher on continuous clips than on isolated frames, which I put down to the temporal context.",
+        "Inference took about 20–30 ms per frame with GridTrackNet, against 250–300 ms with TrackNetV2.",
+        "On 30 rallies from 10 videos, shot counting was about 65% accurate and attribution to the right player about 67%, with a mean error of about 3 shots per rally.",
       ],
-      resultsNote: null,
+      resultsNote:
+        "Figures come from my dissertation, tested on a small set of manually labelled amateur footage and not on a public benchmark.",
       limitations: [
-        "Court calibration is manual: four corners are selected for each camera position.",
-        "Ball detection is less reliable with motion blur and occlusion.",
-        "Hit detection is rule-based rather than a trained model.",
+        "About a third of the balls are missed on isolated frames (recall 0.65). The training data needs more difficult examples.",
+        "Shot counting is rule-based and only about 65% accurate. It confuses bounces with strokes, counts some serves twice and loses shots during long occlusions.",
+        "The player detector sometimes picks up ball kids, referees or spectators at the side of the court.",
+        "Court calibration is manual, with four corners selected for each camera position.",
+        "The test sets are small, with 105 labelled frames for players and 176 for the ball, so the results are indicative.",
       ],
       gallery: [
+        { image: "tennis/compare", fit: "cover", ratio: "1200 / 296", wide: true, kind: "Model comparison", caption: "The same frame with two models. YOLOv8 (left) finds both players but misses the ball. TrackNetV2 (right) finds it next to the racket." },
+        { image: "tennis/ball-gt", kind: "Ground truth vs prediction", caption: "A blurred ball. GridTrackNet's prediction (red) next to the manual ground truth (green)." },
+        { image: "tennis/players-gt", kind: "Ground truth vs prediction", caption: "Player tracking. Manual ground truth (green) and system predictions (red)." },
         { image: "tennis/clay", kind: "Model output", caption: "Detector output on a clay court, with both players far from the camera." },
       ],
     },
@@ -167,7 +194,7 @@ export const projects = [
     discipline: "Final-year project · University of Seville",
     categories: ["ai", "software"],
     summary:
-      "A Flutter app where customers order food by talking to a chatbot. The assistant uses LangChain and GPT-4 to answer questions about the menu and record the order, which is sent to a React web panel used by restaurant staff.",
+      "A Flutter app where customers order food by talking to a chatbot. The assistant uses LangChain and GPT-4 to answer questions about the menu, stay within the restaurant context, say when a dish is not on the menu, and record the order with its total price. Orders go to a React web panel where restaurant staff manage them and the menu.",
     tags: ["Flutter", "Dart", "Python", "Flask", "LangChain", "MongoDB", "React"],
     year: "2024",
     repo: "https://github.com/AmineBennani7/Smart-Voice-Restaurant-Assistant",
@@ -176,11 +203,11 @@ export const projects = [
   },
   {
     slug: "cozmo",
-    title: "Cozmo Search & Rescue",
+    title: "Autonomous Robotics – Search & Rescue",
     discipline: "Robotics · MSc coursework",
     categories: ["robotics"],
     summary:
-      "Programs for an Anki Cozmo robot. The robot explores an arena, tracks its pose with a Kalman-filter update from wall markers, avoids cliffs, picks up cubes and carries them to a target along an A* path that keeps a safe distance from walls and cliffs. An earlier assignment covered particle-filter localisation.",
+      "Autonomous robotics coursework on an Anki Cozmo robot, used as the robotic platform. The robot explores an arena, tracks its pose with a Kalman-filter update from wall markers, avoids cliffs, picks up cubes and carries them to a target along an A* path that keeps a safe distance from walls and cliffs. An earlier assignment covered particle-filter localisation.",
     tags: ["Python", "Cozmo SDK", "NumPy", "Kalman filter", "A* planning", "Particle filter"],
     year: "2024",
     repo: "https://github.com/AmineBennani7/search_and_rescue_robotic",
@@ -262,17 +289,6 @@ export const projects = [
     status: { label: "Complete", tone: "done" },
     year: "2026",
     repo: "https://github.com/AmineBennani7/airflow-logistics-pipeline",
-    // Card image is an illustrative photo from Wikimedia Commons (not a screenshot of the project).
-    cardCover: {
-      image: "airflow/terminal",
-      fit: "cover",
-      kind: "Illustrative photo",
-      caption: "Container terminal at night (Hamburg). Illustrative photo, not a screenshot of the project.",
-      credit: {
-        text: "Photo: “Container Terminal Burchardkai night” by mybroetchen, CC BY 2.0, via Wikimedia Commons",
-        href: "https://commons.wikimedia.org/wiki/File:Container_Terminal_Burchardkai_night.jpg",
-      },
-    },
     cover: { image: "airflow/dag-crop", fit: "cover", ratio: "1293 / 708", kind: "Screenshot", caption: "Airflow graph view of the daily_logistics_pipeline DAG (cropped)." },
     facts: [
       ["Orchestration", "Apache Airflow in Docker"],

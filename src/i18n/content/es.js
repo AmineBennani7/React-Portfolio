@@ -15,7 +15,7 @@ export const es = {
     obr: {
       discipline: "Formula Student AI · Proyecto de equipo",
       summary:
-        "Percepción para el coche autónomo de Formula Student del equipo. Dentro del grupo de percepción trabajé en la detección y el seguimiento de conos con YOLOv8, desde la creación de los datos de entrenamiento hasta conseguir que el modelo fuera más rápido en el coche.",
+        "Percepción para el coche autónomo de Formula Student de Oxford Brookes Racing Autonomous. Dentro del grupo de percepción preparé los datos de entrenamiento para la detección y el seguimiento de conos con YOLOv8, trabajé con los equipos de navegación y control, e hice el modelo más preciso y más rápido en el coche.",
       cover: { kind: "Cámara a bordo", caption: "Detecciones de conos desde la cámara a bordo del coche." },
       stats: [
         ["3.000+", "imágenes de entrenamiento"],
@@ -92,62 +92,92 @@ export const es = {
 
     tennis: {
       discipline: "Visión por computador · Tesis de MSc",
-      headline: "Seguimiento de jugadores y pelota en vídeos de tenis amateur.",
+      headline: "Detección y seguimiento de objetos pequeños y rápidos en vídeos difíciles.",
       summary:
-        "Es mi tesis de MSc, un pipeline que sigue a los jugadores con YOLOv8 y ByteTrack y una pelota pequeña y rápida con GridTrackNet, lo proyecta todo sobre la pista con una homografía y genera un vídeo anotado con minimapa y recuento de golpes.",
+        "Mi tesis de MSc se centró en detectar y seguir objetos pequeños y rápidos en condiciones de vídeo difíciles, sobre todo cuando los objetos se ven afectados por el desenfoque de movimiento, la baja resolución y oclusiones temporales. Comparé distintos enfoques de deep learning, entrené y evalué modelos, y desarrollé un pipeline de visión por computador con YOLOv8, ByteTrack, GridTrackNet y homografía. Usé vídeos de tenis amateur como aplicación práctica del sistema.",
+      stats: [
+        ["0,85", "MOTA del seguimiento de la pelota"],
+        ["0,91", "recall de la pelota en clips continuos"],
+        ["0,80", "MOTA del seguimiento de jugadores"],
+      ],
       status: { label: "Terminado" },
       cover: {
         kind: "Salida del sistema",
-        caption: "Salida del sistema, con los jugadores seguidos y su ID, la posición de la pelota, los contadores de golpes y una vista cenital de la pista (arriba a la derecha).",
+        caption: "Salida del pipeline sobre vídeo de tenis amateur, con los jugadores seguidos y su ID, la posición de la pelota, los contadores de golpes y una vista cenital de la pista (arriba a la derecha).",
       },
       facts: [
-        ["Jugadores", "YOLOv8 + ByteTrack"],
-        ["Pelota", "GridTrackNet"],
-        ["Proyección en la pista", "Homografía de 4 puntos"],
-        ["Evaluación", "Precisión, recall, MOTA, MOTP"],
+        ["Tarea", "Detectar y seguir objetos pequeños y rápidos"],
+        ["Comparados", "YOLOv8, TrackNetV2, GridTrackNet"],
+        ["Pipeline", "YOLOv8, ByteTrack, GridTrackNet, homografía"],
+        ["Aplicación", "Tenis amateur, una sola cámara"],
       ],
       caseStudy: {
         problem:
-          "Fue mi proyecto de tesis de MSc en Oxford Brookes. El análisis del tenis profesional se apoya en varias cámaras calibradas. Los partidos amateur suelen grabarse con una sola cámara fija, y la pelota ocupa apenas unos píxeles y a menudo sale borrosa. El objetivo era sacar datos útiles del partido con esa única vista, como la posición de los jugadores, la trayectoria de la pelota y los golpes de cada uno.",
+          "Un objeto pequeño que se mueve rápido es difícil de detectar. En un solo fotograma ocupa apenas unos píxeles, el desenfoque de movimiento lo difumina y puede desaparecer detrás de una persona o confundirse con el fondo. Mi tesis estudió cómo detectar y seguir objetos así en vídeos difíciles, con baja resolución, desenfoque de movimiento y oclusiones temporales. El tenis amateur fue la aplicación y el caso de prueba. La pelota es un ejemplo claro del problema, y los partidos amateur suelen grabarse con una sola cámara fija, no con las muchas cámaras sincronizadas que usan sistemas profesionales como Hawk-Eye.",
         architecture: [
-          { label: "Vídeo", detail: "Fotogramas leídos por lotes con OpenCV" },
-          { label: "Jugadores", detail: "Detector YOLOv8 con identificadores de ByteTrack" },
-          { label: "Pelota", detail: "Predicciones de mapas de calor de GridTrackNet" },
+          { label: "Vídeo", detail: "Una cámara fija, fotogramas leídos con OpenCV" },
+          { label: "Jugadores", detail: "Detector YOLOv8 con IDs de ByteTrack" },
+          { label: "Pelota pequeña", detail: "GridTrackNet, ventana de cinco fotogramas" },
           { label: "Pista", detail: "Homografía a partir de las cuatro esquinas de la pista" },
-          { label: "Golpes", detail: "Pelota cerca de un jugador en coordenadas de pista" },
+          { label: "Golpes", detail: "Pelota cerca de un jugador y después un cambio de dirección" },
           { label: "Salida", detail: "Vídeo anotado, minimapa y recuento de golpes" },
         ],
         implementation: [
-          "Entrené el detector de jugadores YOLOv8 con un dataset etiquetado en Roboflow y usé ByteTrack para mantener IDs estables entre fotogramas.",
-          "Cuando no se detecta a un jugador, se conserva su última posición conocida durante un máximo de 20 fotogramas para que el minimapa no salte.",
-          "Las posiciones de los jugadores y de la pelota se proyectan sobre la pista con una homografía, que sirve para distinguir al jugador cercano del lejano y para medir distancias.",
-          "Un golpe se detecta cuando la pelota se acerca a un jugador en coordenadas de pista. En el repositorio también hay un segundo enfoque basado en los picos del movimiento vertical de la pelota.",
-          "Escribí scripts de evaluación que convierten las predicciones al formato MOTChallenge y calculan precisión, recall, MOTA y MOTP.",
+          "Primero entrené un único modelo YOLOv8 para jugadores y pelota con fotogramas etiquetados en Roboflow. Los jugadores alcanzaron un 99 % de AP, pero la pelota solo un 60 %, porque una pelota de unos pocos píxeles y borrosa muchas veces se quedaba sin recuadro.",
+          "Después probé TrackNetV2, que lee tres fotogramas consecutivos. El recall de la pelota subió a un 80–85 % aproximadamente, pero necesitaba unos 250–300 ms por fotograma, demasiado lento para partidos completos.",
+          "Elegí GridTrackNet, que usa una ventana de cinco fotogramas y funciona a unos 20–30 ms por fotograma. Cuando su confianza es baja, el fotograma se deja vacío, así que no se inventa ninguna posición.",
+          "Los jugadores se detectan con un modelo YOLOv8 entrenado con vídeos amateur y se siguen con ByteTrack, cuya segunda pasada de asociación recupera detecciones debilitadas por el desenfoque o una oclusión. Los tracks se estabilizan en dos identidades, A y B.",
+          "Cuatro esquinas de la pista, seleccionadas en el primer fotograma, se asocian con las dimensiones oficiales de la pista (23,77 m por 10,97 m) mediante una homografía, y así jugadores y pelota se proyectan sobre un minimapa cenital.",
+          "Al principio busqué los golpes como picos del movimiento vertical de la pelota, algo que no distingue los botes de los golpes. La regla final cuenta un golpe cuando la pelota se acerca a un jugador en coordenadas de pista y después cambia de dirección.",
         ],
+        comparison: {
+          title: "Comparación de modelos",
+          head: ["Modelo", "Recall de la pelota", "Tiempo por fotograma"],
+          rows: [
+            ["YOLOv8 (jugadores y pelota)", "60 %", "menos de 15 ms"],
+            ["TrackNetV2, 3 fotogramas", "80–85 %", "250–300 ms"],
+            ["GridTrackNet, 5 fotogramas", "91 % en clips continuos", "20–30 ms"],
+          ],
+          note: "Pruebas de prototipado de la tesis. En GridTrackNet el recall sale de la evaluación final con 176 fotogramas consecutivos, y en fotogramas aislados fue del 65 %.",
+        },
         ownership: [
-          ["Detección de jugadores", "YOLOv8 (Ultralytics), entrenado con un dataset propio"],
+          ["Detección de jugadores", "YOLOv8 (Ultralytics), entrenado con vídeos amateur"],
           ["Seguimiento de jugadores", "ByteTrack"],
-          ["Seguimiento de la pelota", "GridTrackNet"],
+          ["Seguimiento de la pelota pequeña", "GridTrackNet (TensorFlow)"],
+          ["Comparación de modelos", "YOLOv8, TrackNetV2, GridTrackNet"],
           ["Calibración de la pista y minimapa", "OpenCV"],
-          ["Detección de golpes y evaluación", "Python, pandas, SciPy"],
+          ["Detección de golpes", "Python, pandas, SciPy"],
+          ["Evaluación", "Python, motmetrics, scikit-learn"],
         ],
         results: [
-          "Un pipeline completo, del vídeo del partido a un vídeo anotado con los recuadros de los jugadores, la estela de la pelota, el minimapa y el recuento de golpes.",
-          "Scripts de evaluación de la detección y el seguimiento frente a ground truth en formato YOLO o MOTChallenge.",
+          "En 105 fotogramas etiquetados, los jugadores se detectaron con una precisión de 0,95 y un recall de 0,86, y se siguieron con una MOTA de 0,80 y 2 cambios de identidad.",
+          "En fotogramas aislados, la pelota se detectó con una precisión de 1,00 y un recall de 0,65, con 201 pelotas encontradas, ningún falso positivo y 108 sin detectar.",
+          "En 176 fotogramas consecutivos, el seguimiento de la pelota llegó a una MOTA de 0,85, una precisión de 0,93 y un recall de 0,91, sin cambios de identidad. El recall es mayor en clips continuos que en fotogramas aislados, y lo atribuyo al contexto temporal.",
+          "La inferencia tardó unos 20–30 ms por fotograma con GridTrackNet, frente a 250–300 ms con TrackNetV2.",
+          "En 30 intercambios de 10 vídeos, el recuento de golpes acertó un 65 % aproximadamente y la atribución al jugador correcto un 67 %, con un error medio de unos 3 golpes por intercambio.",
         ],
+        resultsNote:
+          "Las cifras salen de mi tesis, probadas con un conjunto pequeño de vídeos amateur etiquetados a mano y no con un benchmark público.",
         limitations: [
-          "La calibración de la pista es manual y hay que seleccionar las cuatro esquinas para cada posición de cámara.",
-          "La detección de la pelota es menos fiable con desenfoque de movimiento y oclusiones.",
-          "La detección de golpes se basa en reglas, no en un modelo entrenado.",
+          "Cerca de un tercio de las pelotas no se detectan en fotogramas aislados (recall de 0,65). Los datos de entrenamiento necesitan ejemplos más difíciles.",
+          "El recuento de golpes se basa en reglas y solo acierta un 65 % aproximadamente. Confunde botes con golpes, cuenta algunos saques dos veces y pierde golpes durante oclusiones largas.",
+          "El detector de jugadores a veces confunde con jugadores a recogepelotas, árbitros o espectadores que están al borde de la pista.",
+          "La calibración de la pista es manual, con cuatro esquinas que hay que seleccionar para cada posición de cámara.",
+          "Los conjuntos de prueba son pequeños, con 105 fotogramas etiquetados para jugadores y 176 para la pelota, así que los resultados son orientativos.",
         ],
-        gallery: [{ kind: "Salida del modelo", caption: "Salida del detector en tierra batida, con los dos jugadores lejos de la cámara." }],
+        gallery: [
+          { kind: "Comparación de modelos", caption: "El mismo fotograma con dos modelos. YOLOv8 (izquierda) encuentra a los dos jugadores pero no la pelota. TrackNetV2 (derecha) la encuentra junto a la raqueta." },
+          { kind: "Ground truth frente a predicción", caption: "Una pelota borrosa. La predicción de GridTrackNet (en rojo) junto al ground truth etiquetado a mano (en verde)." },
+          { kind: "Ground truth frente a predicción", caption: "Seguimiento de jugadores. Ground truth manual (en verde) y predicciones del sistema (en rojo)." },
+          { kind: "Salida del modelo", caption: "Salida del detector en tierra batida, con los dos jugadores lejos de la cámara." },
+        ],
       },
     },
 
     voice: {
       discipline: "Trabajo de fin de grado · Universidad de Sevilla",
       summary:
-        "Una app en Flutter en la que los clientes piden la comida hablando con un chatbot. El asistente usa LangChain y GPT-4 para responder preguntas sobre la carta y registrar el pedido, que se envía a un panel web en React que usa el personal del restaurante.",
+        "Una app en Flutter en la que los clientes piden la comida hablando con un chatbot. El asistente usa LangChain y GPT-4 para responder preguntas sobre la carta, mantenerse en el contexto del restaurante, avisar cuando un plato no está en la carta y registrar el pedido con su precio total. Los pedidos llegan a un panel web en React donde el personal gestiona los pedidos y la carta.",
       cover: { kind: "Capturas de pantalla", caption: "El chatbot de voz en el móvil (izquierda) y el panel de control del personal (derecha), sacados del repositorio." },
       links: [{ label: "Memoria (ES)" }],
     },
@@ -155,7 +185,7 @@ export const es = {
     cozmo: {
       discipline: "Robótica · Proyecto del MSc",
       summary:
-        "Programas para un robot Anki Cozmo. El robot explora un escenario, estima su posición con una actualización de filtro de Kalman a partir de marcadores en las paredes, evita los bordes, recoge cubos y los lleva hasta un objetivo por un camino A* que mantiene una distancia de seguridad con paredes y bordes. Un proyecto anterior trató la localización con filtro de partículas.",
+        "Trabajos de robótica autónoma con un robot Anki Cozmo, usado como plataforma robótica. El robot explora un escenario, estima su posición con una actualización de filtro de Kalman a partir de marcadores en las paredes, evita los bordes, recoge cubos y los lleva hasta un objetivo por un camino A* que mantiene una distancia de seguridad con paredes y bordes. Un proyecto anterior trató la localización con filtro de partículas.",
       tags: ["Python", "Cozmo SDK", "NumPy", "Filtro de Kalman", "Planificación A*", "Filtro de partículas"],
       cover: { kind: "Foto", caption: "Cozmo en uno de los escenarios de prueba reales, con paredes, marcadores y cubos objetivo." },
       links: [{ label: "Vídeo de la demo" }],
@@ -222,11 +252,6 @@ export const es = {
       summary:
         "Un pipeline de datos en Python, construido con Apache Airflow, que procesa datos logísticos y GPS, valida los registros de envíos, calcula KPI de entrega y rentabilidad, detecta posibles retrasos y carga los resultados en PostgreSQL.",
       status: { label: "Terminado" },
-      cardCover: {
-        kind: "Foto ilustrativa",
-        caption: "Terminal de contenedores de noche (Hamburgo). Foto ilustrativa, no una captura del proyecto.",
-        credit: { text: "Foto «Container Terminal Burchardkai night» de mybroetchen, CC BY 2.0, vía Wikimedia Commons" },
-      },
       cover: { kind: "Captura de pantalla", caption: "Vista de grafo de Airflow del DAG daily_logistics_pipeline (recortada)." },
       facts: [
         ["Orquestación", "Apache Airflow en Docker"],
@@ -421,7 +446,7 @@ export const es = {
     {
       title: "MSc en Inteligencia Artificial",
       org: "Oxford Brookes University, Reino Unido",
-      note: "Con Distinction. Tesis sobre el seguimiento de objetos pequeños y rápidos (el Amateur Tennis CV System).",
+      note: "Graduado con Distinction. Tesis centrada en visión por computador para detectar y seguir objetos pequeños y rápidos en condiciones de vídeo difíciles, incluidos el desenfoque de movimiento y las imágenes de baja resolución.",
     },
     {
       title: "Grado en Ingeniería Informática",

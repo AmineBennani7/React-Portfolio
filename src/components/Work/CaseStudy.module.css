@@ -300,9 +300,21 @@
   width: 52%;
 }
 
+.compare td:first-child {
+  width: auto;
+}
+
+.compare + .note {
+  margin-top: 14px;
+}
+
 .gallery {
   display: grid;
   gap: 28px;
+}
+
+.wide {
+  grid-column: 1 / -1;
 }
 
 @media (min-width: 760px) {
