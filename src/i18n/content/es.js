@@ -403,7 +403,7 @@ export const es = {
 
   experience: {
     "exp-sword": {
-      period: "Feb. 2026 – actualidad",
+      period: "Nov. 2025 – Actualidad",
       role: "Ingeniero de Datos e IA",
       context: "Proyecto para EBTrans (logística)",
       summary:
