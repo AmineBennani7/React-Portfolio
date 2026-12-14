@@ -4,34 +4,28 @@
 
 .domains {
   display: grid;
-  border-top: 1px solid var(--line);
 }
 
 .domain {
   display: grid;
   align-content: start;
   gap: 14px;
-  padding-block: 24px;
-  border-bottom: 1px solid var(--line);
+  padding-block: 20px;
 }
 
 .domainName {
-  font-size: 17px;
-  font-weight: 520;
-  letter-spacing: -0.015em;
+  font-size: 16px;
+  font-weight: 600;
 }
 
 .stack {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: 4px 16px;
 }
 
 .stack li {
-  padding: 5px 11px;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  font-size: 14px;
+  font-size: 15px;
   line-height: 1.35;
   color: var(--text-2);
 }
@@ -64,14 +58,12 @@
 .languages {
   display: grid;
   gap: 12px;
-  padding-block: 24px;
-  border-bottom: 1px solid var(--line);
+  padding-block: 20px;
 }
 
 .languagesTitle {
-  font-size: 17px;
-  font-weight: 520;
-  letter-spacing: -0.015em;
+  font-size: 16px;
+  font-weight: 600;
 }
 
 .languageList {

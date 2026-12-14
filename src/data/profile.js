@@ -11,7 +11,7 @@ export const profile = {
 
 export const experience = [
   {
-    period: "Feb 2026 — Present",
+    period: "Feb 2026 – Present",
     role: "Data & AI Engineer",
     org: "Sword Group Luxembourg",
     id: "exp-sword",
@@ -29,7 +29,7 @@ export const experience = [
     tags: ["Python", "SQL", "Talend", "PostgreSQL", "REST APIs", "n8n", "LLMs", "RAG", "AWS QuickSight"],
   },
   {
-    period: "Sep 2024 — Jun 2025",
+    period: "Sep 2024 – Jun 2025",
     role: "AI Engineer, Perception",
     org: "Oxford Brookes Racing Autonomous",
     id: "exp-obr",
@@ -43,7 +43,7 @@ export const experience = [
     tags: ["Python", "YOLOv8", "OpenCV", "Roboflow"],
   },
   {
-    period: "Sep 2023 — Apr 2024",
+    period: "Sep 2023 – Apr 2024",
     role: "Software Engineer Intern",
     org: "Sopra Steria",
     id: "exp-sopra",
@@ -119,11 +119,11 @@ export const expertise = [
 
 // Smaller projects without a case study, shown in the compact list.
 export const archive = [
-  { year: "2025", title: "InvoiceTracker", note: "WPF desktop app with MVVM", stack: ".NET 8 · C#", categories: ["software"], href: "https://github.com/AmineBennani7/InvoiceTracker.NET8-WPF" },
-  { year: "2025", title: "VisAI travel assistant", note: "Travel chatbot with LLMs and external APIs", stack: "Python · LangChain", categories: ["ai"], href: "https://github.com/AmineBennani7/AI-Powered-Travel-Assistant" },
-  { year: "2024", title: "AnimalShelter", note: "Scraped shelter listings with full-text search", stack: "Django · BeautifulSoup · Whoosh", categories: ["software", "data"], href: "https://github.com/AmineBennani7/animalShelter" },
-  { year: "2024", title: "ID document recogniser", note: "OCR extraction from French and UK ID documents", stack: "Python · Tesseract · OpenCV", categories: ["cv"], href: "https://github.com/AmineBennani7/id-recognizer" },
-  { year: "2024", title: "Neural network projects", note: "Five exercises: CNNs, augmentation, transfer learning", stack: "TensorFlow · Keras", categories: ["ai", "cv"], href: "https://github.com/AmineBennani7/neural-network-projects" },
-  { year: "2024", title: "Goku's Escape", note: "Small arcade game", stack: "Python · Pygame", categories: ["software"], href: "https://github.com/AmineBennani7/Goku-s-Escape" },
-  { year: "2023", title: "Sentiment analysis", note: "Sentiment analysis of video-game reviews", stack: "Python · Jupyter", categories: ["ai"], href: "https://github.com/AmineBennani7/Sentimental-Analysis-" },
+  { year: "2025", title: "InvoiceTracker", note: "WPF desktop app with MVVM", stack: ".NET 8, C#", categories: ["software"], href: "https://github.com/AmineBennani7/InvoiceTracker.NET8-WPF" },
+  { year: "2025", title: "VisAI travel assistant", note: "Travel chatbot with LLMs and external APIs", stack: "Python, LangChain", categories: ["ai"], href: "https://github.com/AmineBennani7/AI-Powered-Travel-Assistant" },
+  { year: "2024", title: "AnimalShelter", note: "Scraped shelter listings with full-text search", stack: "Django, BeautifulSoup, Whoosh", categories: ["software", "data"], href: "https://github.com/AmineBennani7/animalShelter" },
+  { year: "2024", title: "ID document recogniser", note: "OCR extraction from French and UK ID documents", stack: "Python, Tesseract, OpenCV", categories: ["cv"], href: "https://github.com/AmineBennani7/id-recognizer" },
+  { year: "2024", title: "Neural network projects", note: "Five exercises: CNNs, augmentation, transfer learning", stack: "TensorFlow, Keras", categories: ["ai", "cv"], href: "https://github.com/AmineBennani7/neural-network-projects" },
+  { year: "2024", title: "Goku's Escape", note: "Small arcade game", stack: "Python, Pygame", categories: ["software"], href: "https://github.com/AmineBennani7/Goku-s-Escape" },
+  { year: "2023", title: "Sentiment analysis", note: "Sentiment analysis of video-game reviews", stack: "Python, Jupyter", categories: ["ai"], href: "https://github.com/AmineBennani7/Sentimental-Analysis-" },
 ];

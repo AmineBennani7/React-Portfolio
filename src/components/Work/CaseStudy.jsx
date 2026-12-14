@@ -44,6 +44,8 @@ export function CaseStudy({ project, onClose }) {
 
   const p = project;
   const cs = p?.caseStudy;
+  const sections = cs ? buildSections(cs, p, c) : {};
+  const order = cs ? (LAYOUTS[p.slug] || LAYOUTS.default) : [];
 
   return (
     <dialog
@@ -61,24 +63,23 @@ export function CaseStudy({ project, onClose }) {
                 {c.close} <span aria-hidden="true">✕</span>
               </button>
             </div>
-            <p className={styles.discipline}>{p.discipline}</p>
+            <p className={styles.meta}>
+              {p.discipline}, {p.year}
+              {p.status && p.status.tone !== "done" ? `, ${p.status.label}` : ""}
+            </p>
             <h2 id={`cs-${p.slug}`} className={styles.title}>
               {p.title}
             </h2>
-            <p className={styles.headline}>{p.headline}</p>
-
-            <dl className={styles.facts}>
-              {p.facts.map(([k, v]) => (
-                <div key={k}>
-                  <dt>{k}</dt>
-                  <dd>{v}</dd>
-                </div>
-              ))}
-              <div>
-                <dt>{c.status}</dt>
-                <dd>{p.status.label}</dd>
-              </div>
-            </dl>
+            <p className={styles.summary}>{p.summary}</p>
+            {p.stats && (
+              <p className={styles.stats}>
+                {p.stats.map(([value, label]) => (
+                  <span key={label}>
+                    <strong>{value}</strong> {label}
+                  </span>
+                ))}
+              </p>
+            )}
 
             <div className={styles.links}>
               {p.repoPrivate ? (
@@ -105,99 +106,7 @@ export function CaseStudy({ project, onClose }) {
             </div>
           )}
 
-          <Block title={c.problem}>
-            <p className={styles.lead}>{cs.problem}</p>
-          </Block>
-
-          <Block title={c.architecture}>
-            <Pipeline steps={cs.architecture} label={c.stages(p.title)} />
-          </Block>
-
-          <Block title={c.implementation}>
-            <ul className={styles.bullets}>
-              {cs.implementation.map((t) => (
-                <li key={t}>{t}</li>
-              ))}
-            </ul>
-          </Block>
-
-          {cs.comparison && (
-            <Block title={cs.comparison.title}>
-              <table className={`${styles.table} ${styles.compare}`}>
-                <thead>
-                  <tr>
-                    {cs.comparison.head.map((h) => (
-                      <th key={h} scope="col">
-                        {h}
-                      </th>
-                    ))}
-                  </tr>
-                </thead>
-                <tbody>
-                  {cs.comparison.rows.map((row) => (
-                    <tr key={row[0]}>
-                      {row.map((cell, k) => (
-                        <td key={k}>{cell}</td>
-                      ))}
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-              {cs.comparison.note && <p className={styles.note}>{cs.comparison.note}</p>}
-            </Block>
-          )}
-
-          <Block title={c.tools}>
-            <table className={styles.table}>
-              <thead>
-                <tr>
-                  <th scope="col">{c.component}</th>
-                  <th scope="col">{c.builtWith}</th>
-                </tr>
-              </thead>
-              <tbody>
-                {cs.ownership.map(([part, by]) => (
-                  <tr key={part}>
-                    <td>{part}</td>
-                    <td>{by}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </Block>
-
-          <Block title={c.results}>
-            <ul className={`${styles.bullets} ${styles.results}`}>
-              {cs.results.map((t) => (
-                <li key={t}>{t}</li>
-              ))}
-            </ul>
-            {cs.resultsNote && <p className={styles.note}>{cs.resultsNote}</p>}
-          </Block>
-
-          <Block title={c.limitations}>
-            <ul className={`${styles.bullets} ${styles.limits}`}>
-              {cs.limitations.map((t) => (
-                <li key={t}>{t}</li>
-              ))}
-            </ul>
-          </Block>
-
-          {cs.gallery.length > 0 && (
-            <Block title={c.evidence}>
-              <div className={styles.gallery}>
-                {cs.gallery.map((g) => (
-                  <Media
-                    key={g.image}
-                    media={g}
-                    fit={g.fit || "contain"}
-                    sizes={g.wide ? "(min-width: 1100px) 1000px, 100vw" : "(min-width: 1100px) 500px, 100vw"}
-                    className={g.wide ? styles.wide : ""}
-                  />
-                ))}
-              </div>
-            </Block>
-          )}
+          {order.map((key) => sections[key])}
 
           <footer className={styles.footer}>
             {p.repoPrivate ? (
@@ -226,4 +135,109 @@ function Block({ title, children }) {
       <div className={styles.blockBody}>{children}</div>
     </section>
   );
+}
+
+// Research style studies lead with the problem and the measurements. Visual projects lead with what was built.
+const LAYOUTS = {
+  default: ["gallery", "problem", "architecture", "implementation", "results", "limitations", "tools"],
+  tennis: ["problem", "comparison", "implementation", "gallery", "results", "limitations", "architecture", "tools"],
+  clair: ["problem", "architecture", "implementation", "results", "limitations", "tools", "gallery"],
+};
+
+function buildSections(cs, p, c) {
+  const s = {};
+  s.problem = (
+    <Block key="problem" title={c.problem}>
+      <p className={styles.lead}>{cs.problem}</p>
+    </Block>
+  );
+  s.architecture = (
+    <Block key="architecture" title={c.architecture}>
+      <Pipeline steps={cs.architecture} label={c.stages(p.title)} />
+    </Block>
+  );
+  s.implementation = (
+    <Block key="implementation" title={c.implementation}>
+      <ul className={styles.bullets}>
+        {cs.implementation.map((t) => (
+          <li key={t}>{t}</li>
+        ))}
+      </ul>
+    </Block>
+  );
+  if (cs.comparison) {
+    s.comparison = (
+      <Block key="comparison" title={cs.comparison.title}>
+        <table className={`${styles.table} ${styles.compare}`}>
+          <thead>
+            <tr>
+              {cs.comparison.head.map((h) => (
+                <th key={h} scope="col">
+                  {h}
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {cs.comparison.rows.map((row) => (
+              <tr key={row[0]}>
+                {row.map((cell, k) => (
+                  <td key={k}>{cell}</td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        {cs.comparison.note && <p className={styles.note}>{cs.comparison.note}</p>}
+      </Block>
+    );
+  }
+  s.tools = (
+    <Block key="tools" title={c.tools}>
+      <dl className={styles.parts}>
+        {cs.ownership.map(([part, by]) => (
+          <div key={part}>
+            <dt>{part}</dt>
+            <dd>{by}</dd>
+          </div>
+        ))}
+      </dl>
+    </Block>
+  );
+  s.results = (
+    <Block key="results" title={c.results}>
+      <ul className={`${styles.bullets} ${styles.results}`}>
+        {cs.results.map((t) => (
+          <li key={t}>{t}</li>
+        ))}
+      </ul>
+      {cs.resultsNote && <p className={styles.note}>{cs.resultsNote}</p>}
+    </Block>
+  );
+  s.limitations = (
+    <Block key="limitations" title={c.limitations}>
+      <ul className={styles.bullets}>
+        {cs.limitations.map((t) => (
+          <li key={t}>{t}</li>
+        ))}
+      </ul>
+    </Block>
+  );
+  s.gallery =
+    cs.gallery.length > 0 ? (
+      <Block key="gallery" title={c.evidence}>
+        <div className={styles.gallery}>
+          {cs.gallery.map((g) => (
+            <Media
+              key={g.image || g.diagram}
+              media={g}
+              fit={g.fit || "contain"}
+              sizes={g.wide ? "(min-width: 1100px) 1000px, 100vw" : "(min-width: 1100px) 500px, 100vw"}
+              className={g.wide ? styles.wide : ""}
+            />
+          ))}
+        </div>
+      </Block>
+    ) : null;
+  return s;
 }

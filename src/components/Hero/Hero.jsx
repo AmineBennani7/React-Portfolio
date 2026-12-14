@@ -7,12 +7,6 @@ export function Hero() {
   const { t } = useLang();
   return (
     <section className={styles.hero} aria-labelledby="hero-title">
-      <div className={styles.bg} aria-hidden="true">
-        <span className={`${styles.blob} ${styles.blobA}`} />
-        <span className={`${styles.blob} ${styles.blobB}`} />
-        <span className={`${styles.blob} ${styles.blobC}`} />
-        <span className={styles.grid} />
-      </div>
 
       <div className={`container ${styles.inner}`}>
         <div className={styles.text}>

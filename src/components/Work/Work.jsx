@@ -37,7 +37,7 @@ export function Work() {
             year: p.year,
             title: p.title,
             note: p.headline,
-            stack: p.tags.slice(0, 4).join(" · "),
+            stack: p.tags.slice(0, 4).join(", "),
             href: p.repo,
             repoPrivate: p.repoPrivate,
             categories: p.categories,

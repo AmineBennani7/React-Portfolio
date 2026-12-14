@@ -11,13 +11,13 @@ export const CATEGORIES = [
 ];
 
 // Order of the featured cards. Everything else appears under "Other projects".
-export const FEATURED = ["obr", "tennis", "cozmo", "council", "voice", "gps"];
+export const FEATURED = ["obr", "tennis", "cozmo", "fabric", "voice", "gps"];
 
 export const projects = [
   {
     slug: "obr",
     title: "Formula Student – Autonomous Perception",
-    discipline: "Formula Student AI · Team project",
+    discipline: "Formula Student AI, Team project",
     categories: ["cv", "robotics"],
     summary:
       "Perception for the driverless Formula Student car of Oxford Brookes Racing Autonomous. As part of the perception group, I built the training data for YOLOv8 cone detection and tracking, worked with the navigation and control teams, and made the model more precise and faster on the car.",
@@ -37,7 +37,7 @@ export const projects = [
     slug: "gps",
     index: "01",
     title: "GPS Trajectory Analysis",
-    discipline: "Geospatial analytics · Spatial engineering",
+    discipline: "Geospatial analytics, Spatial engineering",
     categories: ["data", "software"],
     headline: "Cleaning and analysing vehicle GPS tracks.",
     summary:
@@ -48,7 +48,7 @@ export const projects = [
     repo: "https://github.com/AmineBennani7/gps-trajectory-analysis-seville",
     cover: { image: "gps/map", fit: "cover", kind: "Screenshot", caption: "Streamlit map with four vehicle trajectories, detected stops and geofence zones in Seville (synthetic data)." },
     facts: [
-      ["Input", "CSV · GPX · GeoJSON"],
+      ["Input", "CSV, GPX, GeoJSON"],
       ["Data", "Synthetic fleet, 3 vehicles, 2 days"],
       ["Storage", "PostGIS, GeoJSON, CSV"],
       ["Testing", "pytest and Ruff"],
@@ -105,7 +105,7 @@ export const projects = [
     slug: "tennis",
     index: "02",
     title: "Small Object Detection & Tracking",
-    discipline: "Computer vision · MSc dissertation",
+    discipline: "Computer vision, MSc dissertation",
     categories: ["cv", "ai"],
     headline: "Detecting and tracking small, fast-moving objects in difficult video.",
     summary:
@@ -191,7 +191,7 @@ export const projects = [
   {
     slug: "voice",
     title: "Smart Voice Restaurant Assistant",
-    discipline: "Final-year project · University of Seville",
+    discipline: "Final-year project, University of Seville",
     categories: ["ai", "software"],
     summary:
       "A Flutter app where customers order food by talking to a chatbot. The assistant uses LangChain and GPT-4 to answer questions about the menu, stay within the restaurant context, say when a dish is not on the menu, and record the order with its total price. Orders go to a React web panel where restaurant staff manage them and the menu.",
@@ -204,7 +204,7 @@ export const projects = [
   {
     slug: "cozmo",
     title: "Autonomous Robotics – Search & Rescue",
-    discipline: "Robotics · MSc coursework",
+    discipline: "Robotics, MSc coursework",
     categories: ["robotics"],
     summary:
       "Autonomous robotics coursework on an Anki Cozmo robot, used as the robotic platform. The robot explores an arena, tracks its pose with a Kalman-filter update from wall markers, avoids cliffs, picks up cubes and carries them to a target along an A* path that keeps a safe distance from walls and cliffs. An earlier assignment covered particle-filter localisation.",
@@ -218,18 +218,17 @@ export const projects = [
     slug: "council",
     index: "03",
     title: "AI Council",
-    discipline: "Multi-agent orchestration · Developer automation",
+    discipline: "Multi-agent orchestration, Developer automation",
     categories: ["ai", "software"],
     headline: "A Python tool that makes two AI coding agents work together.",
     summary:
       "A Python tool that runs one development task through two coding agents: Codex CLI plans and reviews, Claude Code CLI implements, and Playwright checks the result in a real browser before Git commits it.",
     tags: ["Python", "Codex CLI", "Claude Code CLI", "Playwright", "Git", "pytest"],
-    status: { label: "V1 validated · V2 experimental", tone: "progress" },
+    status: { label: "V1 validated, V2 experimental", tone: "progress" },
     year: "2026",
     repo: "https://github.com/AmineBennani7/ai-council",
     repoPrivate: true,
     cover: { diagram: "council", kind: "Diagram", caption: "V1 workflow for one task started by the user." },
-    cardText: ["Plan", "Build", "Test", "Review", "Commit"],
     facts: [
       ["Started by", "The user, one task per run"],
       ["Planner and reviewer", "Codex CLI"],
@@ -280,7 +279,7 @@ export const projects = [
     slug: "airflow",
     index: "04",
     title: "Airflow Logistics Pipeline",
-    discipline: "Data Engineering · Python · PostgreSQL",
+    discipline: "Data Engineering, Python, PostgreSQL",
     categories: ["data"],
     headline: "A daily Apache Airflow pipeline for shipment data.",
     summary:
@@ -339,7 +338,7 @@ export const projects = [
     slug: "fabric",
     index: "05",
     title: "Microsoft Fabric Sales Analytics",
-    discipline: "Data platform · Business intelligence",
+    discipline: "Data platform, Business intelligence",
     categories: ["data"],
     headline: "An end-to-end sales analytics platform in Microsoft Fabric.",
     summary:
@@ -350,7 +349,7 @@ export const projects = [
     repo: "https://github.com/AmineBennani7/microsoft-fabric-sales-analytics",
     cover: { image: "fabric/executive", kind: "Screenshot", caption: "Power BI executive overview built on the Warehouse star schema (sample data)." },
     facts: [
-      ["Architecture", "Bronze · Silver · Gold"],
+      ["Architecture", "Bronze, Silver, Gold"],
       ["Processing", "PySpark notebooks"],
       ["Data model", "Star schema, SCD1 and SCD2"],
       ["Reporting", "Power BI"],
@@ -388,7 +387,7 @@ export const projects = [
       ],
       gallery: [
         { image: "fabric/star-schema", kind: "Diagram from repo", caption: "Star schema in the Warehouse." },
-        { image: "fabric/pipeline", kind: "Screenshot", caption: "Fabric pipeline." },
+        { image: "fabric/pipeline", wide: true, kind: "Screenshot", caption: "Fabric pipeline." },
         { image: "fabric/time", kind: "Screenshot", caption: "Time analysis report page." },
       ],
     },
@@ -397,13 +396,13 @@ export const projects = [
     slug: "clair",
     index: "06",
     title: "ClairSinistre",
-    discipline: "Document AI · Retrieval and LLMs",
+    discipline: "Document AI, Retrieval and LLMs",
     categories: ["ai", "software"],
     headline: "Insurance claim analysis that cites the policy clauses it uses.",
     summary:
       "A research project to help French-speaking claims handlers check an incident against a home-insurance policy. It extracts clauses from policy PDFs, finds the relevant ones with keyword and semantic search, and only accepts model answers whose citations can be verified.",
     tags: ["Python", "FastAPI", "SQLite FTS5", "Hybrid retrieval", "React", "TypeScript", "Ollama", "pytest"],
-    status: { label: "In development · runs locally", tone: "wip" },
+    status: { label: "In development, runs locally", tone: "wip" },
     year: "2026",
     repo: "https://github.com/AmineBennani7/ClairSinistre",
     repoPrivate: true,

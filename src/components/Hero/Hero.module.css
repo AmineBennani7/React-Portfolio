@@ -4,82 +4,6 @@
   overflow: hidden;
   padding-top: calc(var(--nav-h) + clamp(32px, 8vw, 96px));
   padding-bottom: clamp(56px, 8vw, 96px);
-  border-bottom: 1px solid var(--line);
-}
-
-/* Background: soft drifting light plus a faint technical grid. Slow, low contrast, decorative only. */
-.bg {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  background: linear-gradient(180deg, #0c0e12 0%, var(--bg) 100%);
-}
-
-.blob {
-  position: absolute;
-  border-radius: 50%;
-  filter: blur(70px);
-  will-change: transform;
-}
-
-.blobA {
-  width: 46vmax;
-  height: 46vmax;
-  top: -18vmax;
-  right: -10vmax;
-  background: radial-gradient(closest-side, rgba(93, 139, 255, 0.28), transparent);
-  animation: driftA 38s ease-in-out infinite alternate;
-}
-
-.blobB {
-  width: 34vmax;
-  height: 34vmax;
-  bottom: -16vmax;
-  left: -8vmax;
-  background: radial-gradient(closest-side, rgba(56, 189, 190, 0.14), transparent);
-  animation: driftB 46s ease-in-out infinite alternate;
-}
-
-.blobC {
-  width: 26vmax;
-  height: 26vmax;
-  top: 30%;
-  left: 38%;
-  background: radial-gradient(closest-side, rgba(140, 120, 255, 0.12), transparent);
-  animation: driftC 52s ease-in-out infinite alternate;
-}
-
-.grid {
-  position: absolute;
-  inset: 0;
-  background-image:
-    linear-gradient(rgba(236, 234, 228, 0.05) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(236, 234, 228, 0.05) 1px, transparent 1px);
-  background-size: 56px 56px;
-  -webkit-mask-image: radial-gradient(ellipse 75% 70% at 70% 35%, #000 10%, transparent 75%);
-  mask-image: radial-gradient(ellipse 75% 70% at 70% 35%, #000 10%, transparent 75%);
-  animation: gridShift 60s linear infinite;
-}
-
-@keyframes driftA {
-  to { transform: translate(-8vmax, 6vmax) scale(1.08); }
-}
-@keyframes driftB {
-  to { transform: translate(10vmax, -5vmax) scale(1.12); }
-}
-@keyframes driftC {
-  to { transform: translate(-12vmax, -4vmax) scale(0.9); }
-}
-@keyframes gridShift {
-  to { background-position: 56px 56px; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .blob,
-  .grid {
-    animation: none;
-  }
 }
 
 .inner {
@@ -127,17 +51,17 @@
 }
 
 .name {
-  font-weight: 560;
-  font-size: clamp(3rem, 11vw, 7.5rem);
-  line-height: 0.92;
-  letter-spacing: -0.05em;
+  font-weight: 650;
+  font-size: clamp(2.25rem, 5.5vw, 3.5rem);
+  line-height: 1.05;
+  letter-spacing: -0.01em;
   animation: fade 0.9s var(--ease-out) both;
 }
 
 .role {
-  margin-top: 18px;
-  font-size: clamp(1.15rem, 2.2vw, 1.5rem);
-  color: var(--accent-hi);
+  margin-top: 12px;
+  font-size: clamp(1.05rem, 1.6vw, 1.25rem);
+  color: var(--text-2);
   letter-spacing: -0.01em;
   animation: fade 0.9s var(--ease-out) 0.1s both;
 }
@@ -146,9 +70,9 @@
   display: flex;
   flex-direction: column;
   gap: 16px;
-  margin-top: 36px;
+  margin-top: 28px;
   max-width: 62ch;
-  font-size: clamp(1.05rem, 1.5vw, 1.2rem);
+  font-size: 1.0625rem;
   line-height: 1.65;
   color: var(--text-2);
   animation: fade 0.9s var(--ease-out) 0.2s both;
@@ -162,7 +86,7 @@
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
-  margin-top: 36px;
+  margin-top: 28px;
   animation: fade 0.9s var(--ease-out) 0.3s both;
 }
 
@@ -171,9 +95,9 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  min-height: 46px;
-  padding: 0 20px;
-  border-radius: 999px;
+  min-height: 42px;
+  padding: 0 16px;
+  border-radius: 6px;
   font-size: 15px;
   font-weight: 500;
   transition:

@@ -13,46 +13,11 @@
   display: block;
   width: 100%;
   text-align: left;
-  border-radius: var(--radius-lg);
+  border-radius: var(--radius);
 }
 
 .mediaButton:hover img {
   transform: scale(1.02);
-}
-
-/* Text card for projects without a representative image */
-.textCard {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 100%;
-  aspect-ratio: 16 / 10;
-  padding: 24px;
-  border-radius: var(--radius-lg);
-  border: 1px solid var(--line);
-  background:
-    radial-gradient(120% 90% at 100% 0%, rgba(93, 139, 255, 0.12), transparent 60%),
-    var(--surface);
-  transition: border-color 0.3s;
-}
-.textCard:hover {
-  border-color: var(--line-strong);
-}
-
-.textSteps {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 6px 0;
-  font-size: clamp(1.15rem, 2.4vw, 1.6rem);
-  font-weight: 500;
-  letter-spacing: -0.02em;
-  color: var(--text);
-}
-
-.arrow {
-  margin-inline: 12px;
-  color: var(--accent-hi);
 }
 
 .figures {
@@ -87,10 +52,9 @@
 
 .title {
   margin-top: 8px;
-  font-size: clamp(1.5rem, 2.4vw, 1.9rem);
-  line-height: 1.1;
-  letter-spacing: -0.03em;
-  font-weight: 540;
+  font-size: 1.375rem;
+  line-height: 1.25;
+  font-weight: 600;
 }
 
 .summary {
@@ -111,16 +75,10 @@
 .tags {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: 2px 14px;
   margin-top: 14px;
-}
-
-.tags li {
-  padding: 3px 9px;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  font-size: 12.5px;
-  color: var(--text-2);
+  font-size: 13.5px;
+  color: var(--text-3);
 }
 
 .actions {
@@ -138,7 +96,7 @@
   gap: 8px;
   min-height: 40px;
   padding: 0 16px;
-  border-radius: 999px;
+  border-radius: 6px;
   font-size: 14px;
   font-weight: 500;
   transition:

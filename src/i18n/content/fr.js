@@ -13,7 +13,7 @@ export const fr = {
 
   projects: {
     obr: {
-      discipline: "Formula Student AI · Projet d’équipe",
+      discipline: "Formula Student AI, Projet d’équipe",
       summary:
         "Perception pour la voiture autonome Formula Student d’Oxford Brookes Racing Autonomous. Au sein du groupe perception, j’ai constitué les données d’entraînement pour la détection et le suivi de cônes avec YOLOv8, travaillé avec les équipes navigation et contrôle, et rendu le modèle plus précis et plus rapide sur la voiture.",
       cover: { kind: "Caméra embarquée", caption: "Détections de cônes vues par la caméra embarquée de la voiture." },
@@ -27,7 +27,7 @@ export const fr = {
     },
 
     gps: {
-      discipline: "Analyse géospatiale · Ingénierie spatiale",
+      discipline: "Analyse géospatiale, Ingénierie spatiale",
       headline: "Nettoyer et analyser les traces GPS de véhicules.",
       summary:
         "Une application Python qui nettoie des données GPS brutes de véhicules et détecte arrêts, trajets, événements de géorepérage et vitesses anormales. Les résultats sont stockés dans PostGIS ; l’application tourne sous Docker et est couverte par des tests automatisés.",
@@ -37,7 +37,7 @@ export const fr = {
         caption: "Carte Streamlit avec quatre trajectoires de véhicules, les arrêts détectés et les zones de géorepérage à Séville (données synthétiques).",
       },
       facts: [
-        ["Entrées", "CSV · GPX · GeoJSON"],
+        ["Entrées", "CSV, GPX, GeoJSON"],
         ["Données", "Flotte synthétique, 3 véhicules, 2 jours"],
         ["Stockage", "PostGIS, GeoJSON, CSV"],
         ["Tests", "pytest et Ruff"],
@@ -91,7 +91,7 @@ export const fr = {
     },
 
     tennis: {
-      discipline: "Vision par ordinateur · Mémoire de MSc",
+      discipline: "Vision par ordinateur, Mémoire de MSc",
       headline: "Détecter et suivre des objets petits et rapides dans des vidéos difficiles.",
       summary:
         "Mon mémoire de MSc portait sur la détection et le suivi d’objets petits et rapides dans des conditions vidéo difficiles, en particulier quand les objets sont affectés par le flou de mouvement, la basse résolution et des occultations temporaires. J’ai comparé plusieurs approches de deep learning, entraîné et évalué des modèles, et développé un pipeline de vision par ordinateur avec YOLOv8, ByteTrack, GridTrackNet et une homographie. Des vidéos de tennis amateur ont servi d’application concrète du système.",
@@ -175,7 +175,7 @@ export const fr = {
     },
 
     voice: {
-      discipline: "Projet de fin d’études · Université de Séville",
+      discipline: "Projet de fin d’études, Université de Séville",
       summary:
         "Une application Flutter où les clients commandent en parlant à un chatbot. L’assistant utilise LangChain et GPT-4 pour répondre aux questions sur la carte, rester dans le contexte du restaurant, dire quand un plat n’est pas au menu et enregistrer la commande avec son prix total. Les commandes arrivent dans un panneau web React où le personnel gère les commandes et la carte.",
       cover: { kind: "Captures d’écran", caption: "Le chatbot vocal mobile (à gauche) et le panneau de contrôle du personnel (à droite), tirés du dépôt." },
@@ -183,7 +183,7 @@ export const fr = {
     },
 
     cozmo: {
-      discipline: "Robotique · Projet de MSc",
+      discipline: "Robotique, Projet de MSc",
       summary:
         "Des travaux de robotique autonome sur un robot Anki Cozmo, utilisé comme plateforme robotique. Le robot explore une arène, estime sa position par une mise à jour de filtre de Kalman à partir des repères muraux, évite les vides, ramasse des cubes et les transporte jusqu’à une cible le long d’un chemin A* qui garde une distance de sécurité avec les murs et les bords. Un projet précédent portait sur la localisation par filtre particulaire.",
       tags: ["Python", "Cozmo SDK", "NumPy", "Filtre de Kalman", "Planification A*", "Filtre particulaire"],
@@ -192,13 +192,12 @@ export const fr = {
     },
 
     council: {
-      discipline: "Orchestration multi-agents · Automatisation du développement",
+      discipline: "Orchestration multi-agents, Automatisation du développement",
       headline: "Un outil Python qui fait travailler ensemble deux agents de code IA.",
       summary:
         "Un outil Python qui fait passer une tâche de développement par deux agents de code. Codex CLI planifie et relit, Claude Code CLI implémente et Playwright vérifie le résultat dans un vrai navigateur avant que Git ne le commite.",
-      status: { label: "V1 validée · V2 expérimentale" },
+      status: { label: "V1 validée, V2 expérimentale" },
       cover: { kind: "Schéma", caption: "Flux de la V1 pour une tâche lancée par l’utilisateur." },
-      cardText: ["Planifier", "Construire", "Tester", "Relire", "Commiter"],
       facts: [
         ["Lancé par", "L’utilisateur, une tâche par exécution"],
         ["Planification et revue", "Codex CLI"],
@@ -247,7 +246,7 @@ export const fr = {
     },
 
     airflow: {
-      discipline: "Data engineering · Python · PostgreSQL",
+      discipline: "Data engineering, Python, PostgreSQL",
       headline: "Un pipeline Apache Airflow quotidien pour les données d’expédition.",
       summary:
         "Un pipeline de données en Python, construit avec Apache Airflow, qui traite des données logistiques et GPS, valide les enregistrements d’expédition, calcule des KPI de livraison et de rentabilité, détecte les retards potentiels et charge les résultats dans PostgreSQL.",
@@ -300,14 +299,14 @@ export const fr = {
     },
 
     fabric: {
-      discipline: "Plateforme de données · Business intelligence",
+      discipline: "Plateforme de données, Business intelligence",
       headline: "Une plateforme d’analyse des ventes de bout en bout dans Microsoft Fabric.",
       summary:
         "Les fichiers de ventes quotidiens sont chargés dans un Lakehouse, nettoyés avec PySpark en tables Delta, modélisés en schéma en étoile dans un Warehouse Fabric avec des dimensions SCD de type 1 et 2, puis restitués dans Power BI.",
       status: { label: "Projet de démonstration" },
       cover: { kind: "Capture d’écran", caption: "Vue de synthèse Power BI construite sur le schéma en étoile du Warehouse (données d’exemple)." },
       facts: [
-        ["Architecture", "Bronze · Silver · Gold"],
+        ["Architecture", "Bronze, Silver, Gold"],
         ["Traitement", "Notebooks PySpark"],
         ["Modèle de données", "Schéma en étoile, SCD1 et SCD2"],
         ["Reporting", "Power BI"],
@@ -352,12 +351,12 @@ export const fr = {
     },
 
     clair: {
-      discipline: "IA documentaire · Recherche et LLM",
+      discipline: "IA documentaire, Recherche et LLM",
       headline: "Une analyse de sinistres qui cite les clauses du contrat sur lesquelles elle s’appuie.",
       summary:
         "Un projet de recherche pour aider des gestionnaires de sinistres francophones à confronter un incident à un contrat d’assurance habitation. Il extrait les clauses des PDF de contrats, retrouve les plus pertinentes par recherche lexicale et sémantique, et n’accepte que les réponses du modèle dont les citations peuvent être vérifiées.",
       tags: ["Python", "FastAPI", "SQLite FTS5", "Recherche hybride", "React", "TypeScript", "Ollama", "pytest"],
-      status: { label: "En développement · en local" },
+      status: { label: "En développement, en local" },
       cover: { kind: "Schéma", caption: "Pipeline actuel (jalon M1). L’interface affiche des documents d’assureurs, elle n’est donc pas déployée publiquement." },
       facts: [
         ["Étape", "Jalon M1, validation technique"],
@@ -404,7 +403,7 @@ export const fr = {
 
   experience: {
     "exp-sword": {
-      period: "Févr. 2026 — aujourd’hui",
+      period: "Févr. 2026 – aujourd’hui",
       role: "Ingénieur Data & IA",
       context: "Mission chez EBTrans (logistique)",
       summary:
@@ -419,7 +418,7 @@ export const fr = {
       ],
     },
     "exp-obr": {
-      period: "Sept. 2024 — juin 2025",
+      period: "Sept. 2024 – juin 2025",
       role: "Ingénieur IA, perception",
       context: "Équipe Formula Student AI",
       summary: "Membre du groupe perception de la voiture autonome Formula Student de l’université.",
@@ -430,7 +429,7 @@ export const fr = {
       ],
     },
     "exp-sopra": {
-      period: "Sept. 2023 — avr. 2024",
+      period: "Sept. 2023 – avr. 2024",
       role: "Ingénieur logiciel stagiaire",
       context: "Séville, Espagne",
       summary: "Développement backend et traitement de données pour des clients internationaux.",

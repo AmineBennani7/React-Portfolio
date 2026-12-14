@@ -37,7 +37,7 @@
   min-height: 38px;
   padding: 0 14px;
   border: 1px solid var(--line-strong);
-  border-radius: 999px;
+  border-radius: 6px;
   font-size: 14px;
   color: var(--text-2);
   white-space: nowrap;
@@ -57,7 +57,6 @@
 }
 
 .count {
-  font-family: var(--font-mono);
   font-size: 11px;
   opacity: 0.7;
 }

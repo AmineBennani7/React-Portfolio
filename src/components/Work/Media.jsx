@@ -20,7 +20,6 @@ export function Media({ media, sizes, fit = "contain", ratio, className = "", ea
         ) : (
           <Picture image={media.image} alt={media.caption} sizes={sizes} className={styles.img} eager={eager} />
         )}
-        <span className={styles.kind}>{media.kind}</span>
       </div>
       {showCaption && <figcaption className={styles.caption}>{media.caption}</figcaption>}
     </figure>

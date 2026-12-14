@@ -1,10 +1,6 @@
 /* Sits directly under Experience, so it uses the same row rhythm and a smaller top gap. */
 .section {
-  padding-block: clamp(16px, 3vw, 32px) clamp(56px, 7vw, 100px);
-}
-
-.list {
-  border-bottom: 1px solid var(--line);
+  padding-block: clamp(16px, 3vw, 32px) clamp(32px, 4vw, 56px);
 }
 
 .item {
@@ -15,15 +11,14 @@
 }
 
 .year {
-  font-size: 13px;
-  color: var(--text-2);
-  letter-spacing: 0.02em;
+  font-size: 14px;
+  color: var(--text-3);
 }
 
 .title {
-  font-size: clamp(1.25rem, 2.2vw, 1.6rem);
-  font-weight: 520;
-  letter-spacing: -0.025em;
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
   line-height: 1.15;
 }
 

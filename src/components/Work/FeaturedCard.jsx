@@ -9,24 +9,7 @@ export function FeaturedCard({ project: p, onOpen }) {
   return (
     <li id={`project-${p.slug}`} className={styles.card} data-reveal>
       <article aria-labelledby={`p-${p.slug}`} className={styles.inner}>
-        {p.cardText ? (
-          <button
-            type="button"
-            className={styles.textCard}
-            onClick={() => onOpen(p.slug)}
-            aria-label={t.work.openCase(p.title)}
-            tabIndex={-1}
-          >
-            <span className={styles.textSteps}>
-              {p.cardText.map((step, k) => (
-                <span key={step}>
-                  {step}
-                  {k < p.cardText.length - 1 && <span className={styles.arrow} aria-hidden="true">→</span>}
-                </span>
-              ))}
-            </span>
-          </button>
-        ) : hasCase ? (
+        {hasCase ? (
           <button
             type="button"
             className={styles.mediaButton}

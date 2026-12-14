@@ -49,15 +49,10 @@ export function LanguageSwitcher() {
   const { lang, setLang, t } = useLang();
   return (
     <div className={styles.switcher} role="group" aria-label={t.nav.language}>
-      {LANGS.map((l, i) => {
+      {LANGS.map((l) => {
         const Flag = FLAGS[l.code];
         return (
           <span key={l.code} className={styles.item}>
-            {i > 0 && (
-              <span className={styles.sep} aria-hidden="true">
-                ·
-              </span>
-            )}
             <button
               type="button"
               className={styles.button}

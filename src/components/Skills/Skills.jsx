@@ -23,7 +23,7 @@ export function Skills() {
                 {d.evidence.map((ev, k) => (
                   <span key={ev.label}>
                     <a href={ev.href}>{ev.label}</a>
-                    {k < d.evidence.length - 1 ? <span aria-hidden="true"> · </span> : null}
+                    {k < d.evidence.length - 1 ? <span aria-hidden="true">, </span> : null}
                   </span>
                 ))}
               </p>
